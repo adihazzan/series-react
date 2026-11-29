@@ -9,13 +9,14 @@ function SeriesCard({
   ended,
   nextYear,
   seasons,
+  isSaved,
+  onToggleSave,
 }) {
-  const [saved, setSaved] = useState(false);
   const [showEpisodes, setShowEpisodes] = useState(false);
 
   const badgeClass = ended ? "badge badge--ended" : "badge badge--running";
   const badgeText = ended ? "הסתיימה" : "משודרת";
-  const cardClass = saved ? "series-card series-card--saved" : "series-card";
+  const cardClass = isSaved ? "series-card series-card--saved" : "series-card";
 
   return (
     <article className={cardClass}>
@@ -37,8 +38,8 @@ function SeriesCard({
       )}
 
       <div className="series-card__actions">
-        <button className="btn" onClick={() => setSaved((prev) => !prev)}>
-          {saved ? "★ שמורה" : "☆ לשמור"}
+        <button className="btn" onClick={onToggleSave}>
+          {isSaved ? "★ שמורה" : "☆ לשמור"}
         </button>
         <button
           className="btn"
