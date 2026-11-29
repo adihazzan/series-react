@@ -1,9 +1,14 @@
+import { useState } from "react";
+
 function EpisodeItem({ title, rating, duration }) {
-  let votes = 0;
+  const [votes, setVotes] = useState(0);
 
   const addVote = () => {
-    votes = votes + 1;
-    console.log("votes:", votes);
+    setVotes((prev) => {
+      const next = prev + 1;
+      console.log("votes:", next);
+      return next;
+    });
   };
 
   return (
