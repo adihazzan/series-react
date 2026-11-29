@@ -1,23 +1,37 @@
+import { useState } from "react";
 import { platform, series } from "./data/series.js";
 import Header from "./components/Header.jsx";
-import SeriesCard from "./components/SeriesCard.jsx";
+import SeriesList from "./components/SeriesList.jsx";
 
 function App() {
-  const codeRed = series.find((s) => s.title === "Code Red");
+  const [onlyRunning, setOnlyRunning] = useState(false);
+  const [sortByYear, setSortByYear] = useState(false);
+
+  const visibleSeries = [...series]
+    .filter((item) => (onlyRunning ? !item.ended : true))
+    .sort((a, b) => (sortByYear ? a.startYear - b.startYear : 0));
 
   return (
     <>
       <Header platform={platform} count={series.length} />
       <main className="page">
-        <SeriesCard
-          title={codeRed.title}
-          genre={codeRed.genre}
-          startYear={codeRed.startYear}
-          creator={codeRed.creator.name}
-          ended={codeRed.ended}
-          nextYear={codeRed.nextSeason?.year}
-          seasons={codeRed.seasons}
-        />
+        <div className="toolbar">
+          <button
+            className={onlyRunning ? "btn btn--active" : "btn"}
+            onClick={() => setOnlyRunning((prev) => !prev)}
+          >
+            רק סדרות משודרות
+          </button>
+          <button
+            className={sortByYear ? "btn btn--active" : "btn"}
+            onClick={() => setSortByYear((prev) => !prev)}
+          >
+            מיון לפי שנה
+          </button>
+        </div>
+
+        <h2 className="page__title">הסדרות ({visibleSeries.length})</h2>
+        <SeriesList series={visibleSeries} />
       </main>
     </>
   );
