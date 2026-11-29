@@ -1,24 +1,29 @@
-import SeriesCard from "./SeriesCard.jsx";
+import EpisodeItem from "./EpisodeItem.jsx";
 
-function SeriesList({ series, savedIds, onToggleSave }) {
+function SeasonList({ seasons }) {
   return (
-    <section className="series-list">
-      {series.map((item) => (
-        <SeriesCard
-          key={item.id}
-          title={item.title}
-          genre={item.genre}
-          startYear={item.startYear}
-          creator={item.creator.name}
-          ended={item.ended}
-          nextYear={item.nextSeason?.year}
-          seasons={item.seasons}
-          isSaved={savedIds.includes(item.id)}
-          onToggleSave={() => onToggleSave(item.id)}
-        />
-      ))}
-    </section>
+    <div className="season-list">
+      {seasons.length === 0 && <p className="empty">לסדרה הזאת עוד אין פרקים</p>}
+      {seasons.length > 0 &&
+        seasons.map((season) => (
+          <div className="season" key={season.number}>
+            <h3 className="season__title">
+              עונה {season.number} · {season.episodes.length} פרקים
+            </h3>
+            <ul className="episode-list">
+              {season.episodes.map((episode) => (
+                <EpisodeItem
+                  key={episode.id}
+                  title={episode.title}
+                  rating={episode.rating}
+                  duration={episode.duration}
+                />
+              ))}
+            </ul>
+          </div>
+        ))}
+    </div>
   );
 }
 
-export default SeriesList;
+export default SeasonList;
